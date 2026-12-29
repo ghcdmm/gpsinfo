@@ -1,5 +1,7 @@
 name: CI
 
+# Trigger CI after manual dispatch setup
+
 on:
   workflow_dispatch:
   push:
