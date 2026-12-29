@@ -41,7 +41,7 @@ jobs:
       # Provides $ANDROID_HOME with platform-tools + a baseline cmdline-tools.
       # The :app module's compileSdk = 37 will be downloaded on demand by AGP.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
@@ -54,6 +54,15 @@ jobs:
 
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpsinfo-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload lint report
         if: always()
